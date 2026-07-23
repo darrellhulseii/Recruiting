@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Complete Home — AI Recruiting Master Playbook</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap');
+:root{
+  --bg:#06080E;--s1:#0D1220;--s2:#131A2A;--s3:#192135;
+  --border:#1E2D42;--accent:#00D4FF;--a2:#0055FF;--a3:#7C3AED;
+  --gold:#F59E0B;--green:#10B981;--red:#EF4444;--orange:#F97316;
+  --text:#E2EAF4;--muted:#5B7294;
+  --H:'Barlow Condensed',Impact,sans-serif;
+  --B:'Inter',system-ui,sans-serif;
+  --M:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--B);font-size:15px;line-height:1.65}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(6,8,14,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:10px 28px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+nav .brand{font-family:var(--H);font-size:15px;font-weight:900;letter-spacing:.04em;color:#fff;text-transform:uppercase;margin-right:14px;flex-shrink:0}
+nav .brand span{color:var(--accent)}
+nav a{font-family:var(--H);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:4px 8px;border-radius:3px;white-space:nowrap;transition:all .15s}
+nav a:hover{color:var(--accent);background:rgba(0,212,255,.07)}
+
+/* WRAP */
+.wrap{max-width:980px;margin:0 auto;padding:0 24px 100px}
+
+/* HERO */
+.hero{padding:56px 0 44px;border-bottom:1px solid var(--border)}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--H);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.2);padding:5px 14px;border-radius:3px;margin-bottom:20px}
+.hero h1{font-family:var(--H);font-size:clamp(40px,6.5vw,68px);font-weight:900;line-height:.95;text-transform:uppercase;color:#fff;margin-bottom:14px}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero-sub{color:#7A95B5;font-size:16px;max-width:640px;line-height:1.6;margin-bottom:14px}
+.hero-thesis{color:#9DB3CC;font-size:13.5px;max-width:640px;line-height:1.7;border-left:3px solid rgba(0,212,255,.4);padding-left:14px}
+
+/* SECTION */
+.sec{padding:52px 0;border-bottom:1px solid var(--border)}
+.sec:last-of-type{border-bottom:none}
+.sec-tag{font-family:var(--H);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.sec h2{font-family:var(--H);font-size:clamp(26px,3.5vw,38px);font-weight:800;text-transform:uppercase;color:#fff;margin-bottom:16px;line-height:1.05}
+.sec h3{font-family:var(--H);font-size:18px;font-weight:700;text-transform:uppercase;color:#fff;margin:22px 0 10px}
+.sec p{color:#8FA8C4;font-size:14px;margin-bottom:12px;line-height:1.7}
+.sec p:last-child{margin-bottom:0}
+
+/* STEP CARDS */
+.steps{display:flex;flex-direction:column;gap:2px;margin-top:24px}
+.step{display:grid;grid-template-columns:56px 1fr;background:var(--s1);border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:border-color .2s}
+.step:hover{border-color:rgba(0,212,255,.3)}
+.step-num{background:var(--s2);display:flex;align-items:center;justify-content:center;font-family:var(--H);font-size:22px;font-weight:900;color:var(--accent);border-right:1px solid var(--border)}
+.step-body{padding:18px 20px}
+.step-title{font-family:var(--H);font-size:17px;font-weight:700;text-transform:uppercase;color:#fff;margin-bottom:6px}
+.step-desc{font-size:13px;color:#7A95B5;line-height:1.6;margin-bottom:10px}
+.step-desc:last-child{margin-bottom:0}
+.step-meta{font-family:var(--M);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);margin-top:8px}
+
+/* CODE BLOCKS */
+.code-block{background:#050810;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:4px;padding:16px 18px;margin:10px 0;font-family:var(--M);font-size:12px;color:#7ECFFF;overflow-x:auto;white-space:pre;line-height:1.6}
+.code-block .cm{color:var(--muted)}
+.code-block .cs{color:var(--green)}
+.code-block .cv{color:var(--orange)}
+.code-block .ck{color:#C084FC}
+
+/* TOOL BADGES */
+.tool-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tool-badge{font-family:var(--H);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:3px}
+.tb-blue{color:var(--accent);background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2)}
+.tb-green{color:var(--green);background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2)}
+.tb-purple{color:#A78BFA;background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2)}
+.tb-gold{color:var(--gold);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2)}
+.tb-orange{color:var(--orange);background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.2)}
+.tb-red{color:var(--red);background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2)}
+.pill{font-family:var(--H);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:3px;color:#fff;display:inline-block}
+.pill.core{background:var(--green)}
+.pill.growth{background:var(--a3)}
+.pill.opt{background:var(--muted)}
+
+/* FLOW DIAGRAM */
+.flow{display:flex;flex-wrap:wrap;gap:0;margin:24px 0;align-items:stretch}
+.flow-node{flex:1;min-width:120px;background:var(--s2);border:1px solid var(--border);padding:14px 12px;text-align:center;position:relative}
+.flow-node:not(:last-child)::after{content:'→';position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:18px;z-index:1}
+.flow-icon{font-size:20px;margin-bottom:6px}
+.flow-label{font-family:var(--H);font-size:12px;font-weight:700;text-transform:uppercase;color:#fff;margin-bottom:3px}
+.flow-sub{font-size:11px;color:var(--muted)}
+@media(max-width:600px){.flow{flex-direction:column}.flow-node:not(:last-child)::after{content:'↓';right:auto;left:50%;top:auto;bottom:-12px;transform:translateX(-50%)}}
+
+/* PROMPT BOXES */
+.prompt-box{background:#050810;border:1px solid var(--border);border-left:4px solid var(--a3);border-radius:4px;padding:20px;margin:14px 0}
+.prompt-label{font-family:var(--H);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--a3);margin-bottom:10px}
+.prompt-text{font-family:var(--M);font-size:12px;color:#CBD5E1;line-height:1.75;white-space:pre-wrap}
+
+/* PHASE TRACKER */
+.phase-row{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:20px}
+@media(max-width:600px){.phase-row{grid-template-columns:1fr 1fr}}
+.ph-card{background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:16px;text-align:center}
+.ph-week{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.ph-action{font-family:var(--H);font-size:14px;font-weight:700;color:#fff;text-transform:uppercase;margin-bottom:6px}
+.ph-cost{font-family:var(--H);font-size:18px;font-weight:800;color:var(--green)}
+
+/* COST TABLE */
+.cost-table{width:100%;border-collapse:collapse;margin-top:20px;font-size:13px}
+.cost-table th{font-family:var(--H);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:10px 14px;text-align:left;border-bottom:1px solid var(--border)}
+.cost-table td{padding:11px 14px;border-bottom:1px solid var(--border);color:#8FA8C4;vertical-align:top}
+.cost-table tr:last-child td{border-bottom:none}
+.cost-table .td-name{color:var(--text);font-weight:600}
+.cost-table .td-cost{color:var(--green);font-family:var(--H);font-size:13px;font-weight:700}
+.cost-table tr.hirerow td{background:rgba(16,185,129,.06)}
+
+/* CALLOUT */
+.callout{background:rgba(0,212,255,.05);border:1px solid rgba(0,212,255,.2);border-left:4px solid var(--accent);border-radius:4px;padding:16px 20px;margin:16px 0}
+.callout p{color:#7ECFFF;font-size:13px;margin:0;line-height:1.6}
+.callout strong{color:#fff}
+.callout.warn{background:rgba(239,68,68,.05);border-color:rgba(239,68,68,.25);border-left-color:var(--red)}
+.callout.warn p{color:#FCA5A5}
+.callout.warn strong{color:#fff}
+.callout ul{margin:6px 0 0 18px;padding:0}
+.callout li{color:inherit;font-size:13px;line-height:1.7;margin-bottom:4px}
+
+/* SPLIT COMPARE */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+@media(max-width:640px){.split{grid-template-columns:1fr}}
+.split-card{background:var(--s1);border:1px solid var(--border);border-radius:6px;padding:20px}
+.split-card.do{border-left:3px solid var(--green)}
+.split-card.keep{border-left:3px solid var(--gold)}
+.split-hdr{font-family:var(--H);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.split-card.do .split-hdr{color:var(--green)}
+.split-card.keep .split-hdr{color:var(--gold)}
+.split-card ul{list-style:none;padding:0;margin:0}
+.split-card li{font-size:13px;color:#AEC2DA;padding:6px 0 6px 20px;position:relative;border-bottom:1px solid var(--border)}
+.split-card li:last-child{border-bottom:none}
+.split-card li::before{content:'—';position:absolute;left:0;color:var(--muted)}
+
+/* STAT3 */
+.stat3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:22px}
+@media(max-width:640px){.stat3{grid-template-columns:1fr}}
+.stat3-card{border-radius:6px;padding:20px;text-align:center}
+.s-app{background:linear-gradient(160deg,#0B1E3A,#0D1220);border:1px solid var(--border)}
+.s-int{background:linear-gradient(160deg,#0B2A44,#0D1220);border:1px solid rgba(0,212,255,.25)}
+.s-hire{background:linear-gradient(160deg,#0B3A2C,#0D1220);border:1px solid rgba(16,185,129,.3)}
+.stat3-num{font-family:var(--H);font-size:38px;font-weight:900;color:#fff}
+.stat3-lbl{font-family:var(--H);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.stat3-yr{font-size:12px;color:#7A95B5;margin-top:4px}
+
+/* FUNNEL BARS */
+.fbar-row{display:flex;align-items:center;gap:12px;margin:8px 0}
+.fbar-label{width:110px;flex-shrink:0;font-family:var(--H);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right}
+.fbar-track{flex:1;background:var(--s2);border:1px solid var(--border);border-radius:4px;height:26px;overflow:hidden}
+.fbar-fill{height:100%;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-family:var(--M);font-size:11px;color:#fff;border-radius:4px 0 0 4px}
+
+/* TIER CARDS (lean/growth or start/scale) */
+.tier-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+@media(max-width:640px){.tier-row{grid-template-columns:1fr}}
+.tier-card{border-radius:6px;padding:22px;border:1px solid var(--border)}
+.tier-card.lean{background:rgba(16,185,129,.05);border-color:rgba(16,185,129,.25)}
+.tier-card.grow{background:rgba(124,58,237,.05);border-color:rgba(124,58,237,.25)}
+.tier-cap{font-family:var(--H);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.tier-big{font-family:var(--H);font-size:32px;font-weight:900}
+.tier-card.lean .tier-big{color:var(--green)}
+.tier-card.grow .tier-big{color:#A78BFA}
+.tier-big span{font-size:13px;color:var(--muted);font-weight:600}
+.tier-card p{margin-top:8px;font-size:12.5px;color:#8FA8C4}
+
+/* ROUTINE SPLIT */
+.routine-card ul{list-style:none;padding:0;margin:0}
+.routine-card li{font-size:13px;color:#AEC2DA;padding:6px 0 6px 20px;position:relative;border-bottom:1px solid var(--border)}
+.routine-card li:last-child{border-bottom:none}
+.routine-card li::before{content:'▸';position:absolute;left:0;color:var(--accent)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Complete Home <span>AI Recruiting</span></div>
+  <a href="#overview">Overview</a>
+  <a href="#why">Why AI</a>
+  <a href="#layer1">Job Boards</a>
+  <a href="#layer2">Screening</a>
+  <a href="#layer3">AI Brain</a>
+  <a href="#layer4">CRM</a>
+  <a href="#layer5">SMS/Email</a>
+  <a href="#layer6">Social AI</a>
+  <a href="#results">Results</a>
+  <a href="#performance">Rep Performance</a>
+  <a href="#territories">Territories</a>
+  <a href="#prompts">Prompts</a>
+  <a href="#build">Build Order</a>
+  <a href="#routine">Day-to-Day</a>
+  <a href="#costs">Costs</a>
+  <a href="#compliance">Compliance</a>
+</nav>
+
+<div class="wrap">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">⚙️ Complete Home · AI Recruiting Master Playbook · 2026</div>
+  <h1>Build Your AI<br>Recruiting<br><em>Machine</em></h1>
+  <p class="hero-sub">
+    Everything in one place: why AI fits this funnel, the exact six-layer system to build it, the prompts that run it,
+    what to expect in applicants and hires, the day-to-day routine once it's live, two ways to budget it — lean or full-scale —
+    and the compliance guardrails that keep it defensible. Built for Complete Home's 600-rep California expansion.
+  </p>
+  <p class="hero-thesis">Core principle: AI handles instant response, screening, scoring, booking, and follow-up at volume — the repetitive, speed-sensitive top and middle of the funnel. Humans keep the ride-along, the final hire decision, and every judgment call. That seam is deliberate and it never moves.</p>
+</section>
+
+<!-- WHY AI -->
+<section class="sec" id="why">
+  <div class="sec-tag">The Case</div>
+  <h2>Why AI Fits Door-to-Door Recruiting</h2>
+  <p>Recruiting commission reps is a numbers game with a clock attached. The team that texts an applicant within five minutes wins them; the team that waits until evening loses them cold. AI removes the lag and the grunt work without removing the human moment that closes the deal.</p>
+  <p>Three traits make this funnel ideal for AI: it's <strong style="color:#fff">high-volume</strong> — you screen many to keep a few; it's <strong style="color:#fff">speed-sensitive</strong> — response time is the single biggest driver of contact rate; and it's <strong style="color:#fff">repetitive</strong> — the same listing, the same gating questions, the same objections, every week. What AI can't do is sit in a truck and show a nervous new rep the job is real. That stays human, and it's where retention is won.</p>
+
+  <div class="split">
+    <div class="split-card do">
+      <div class="split-hdr">✓ Let AI do this</div>
+      <ul>
+        <li>Write and tune listings, ads, and outreach</li>
+        <li>Respond to every applicant within minutes, 24/7</li>
+        <li>Screen and score against your gating rules at scale</li>
+        <li>Book qualified candidates automatically</li>
+        <li>Re-engage dead applicants on a cadence</li>
+        <li>Summarize and score the weekly funnel</li>
+      </ul>
+    </div>
+    <div class="split-card keep">
+      <div class="split-hdr">◆ Keep this human</div>
+      <ul>
+        <li>The ride-along / shadow day — the core retention lever</li>
+        <li>The final hire decision</li>
+        <li>Relationship, coaching, and check-ins</li>
+        <li>Judgment calls the rules don't cover</li>
+        <li>Reviewing any AI rejection before it sends</li>
+        <li>Compliance oversight</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE OVERVIEW -->
+<section class="sec" id="overview">
+  <div class="sec-tag">System Architecture</div>
+  <h2>6 Layers. One Machine.</h2>
+  <p>Think of the AI system as a funnel with six automation layers. Each layer hands off to the next automatically. You only intervene at two points: approving a candidate for a shadow day, and countersigning the IC agreement.</p>
+
+  <div class="flow">
+    <div class="flow-node"><div class="flow-icon">📣</div><div class="flow-label">Layer 1</div><div class="flow-sub">Job Board Distribution</div></div>
+    <div class="flow-node"><div class="flow-icon">🔍</div><div class="flow-label">Layer 2</div><div class="flow-sub">AI Screening & ATS</div></div>
+    <div class="flow-node"><div class="flow-icon">🧠</div><div class="flow-label">Layer 3</div><div class="flow-sub">Claude AI Brain</div></div>
+    <div class="flow-node"><div class="flow-icon">⚙️</div><div class="flow-label">Layer 4</div><div class="flow-sub">CRM & Pipeline</div></div>
+    <div class="flow-node"><div class="flow-icon">📱</div><div class="flow-label">Layer 5</div><div class="flow-sub">SMS / Email Nurture</div></div>
+    <div class="flow-node"><div class="flow-icon">📲</div><div class="flow-label">Layer 6</div><div class="flow-sub">Social Hiring Content</div></div>
+  </div>
+
+  <div class="callout">
+    <p><strong>Core principle:</strong> Every candidate who applies gets an instant response, is scored by AI, receives a video screen link, gets followed up automatically if they ghost, and is either rejected or booked — all without a human touching them until the shadow day confirmation call.</p>
+  </div>
+</section>
+
+<!-- LAYER 1 -->
+<section class="sec" id="layer1">
+  <div class="sec-tag">Layer 1</div>
+  <h2>Job Board Distribution</h2>
+  <p>The top of the funnel. Your goal is maximum daily inbound application volume across all 7 California regions with zero manual re-posting.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Create Your Master Job Description</div>
+        <div class="step-desc">Write one master JD using Claude (prompt in the Prompt Library section below). This is the source of truth — all other posts are derived from it. Include: role title, comp structure ($500–700 alarm / $200–500 fiber), territory list, the 7 knockout questions, and the AB5 legal disclosure block.</div>
+        <div class="tool-row"><span class="tool-badge tb-purple">Claude Pro ($20/mo)</span><span class="tool-badge tb-blue">Google Docs (free)</span></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">Set Up 100Hires — One-Click Multi-Board Posting</div>
+        <div class="step-desc">Sign up at 100hires.com ($99/mo). Create your job post inside 100Hires and click "Publish" — it simultaneously pushes to Indeed, LinkedIn, ZipRecruiter, Monster, Glassdoor, Google Jobs, and more. Set up knockout questions inside 100Hires: any "No" on transport, commission-only, 1099 consent, or US work authorization triggers an instant auto-rejection email. No human sees these applications.</div>
+        <div class="tool-row"><span class="tool-badge tb-green">100Hires ($99/mo)</span><span class="tool-badge tb-blue">Indeed (free organic)</span><span class="tool-badge tb-blue">LinkedIn (free organic)</span></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Add ZipRecruiter Smart Outreach — AI Finds Passive Candidates</div>
+        <div class="step-desc">Sign up for ZipRecruiter Standard ($375–519/mo). This layer does outbound — ZipRecruiter's AI writes personalized messages and sends them to matched passive candidates who haven't applied yet. Enable Smart Outreach under your job post settings. This is the equivalent of your admin making 100+ cold calls per day — on autopilot.</div>
+        <div class="tool-row"><span class="tool-badge tb-gold">ZipRecruiter Standard (~$400/mo)</span></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">Duplicate Posts by Region — 7 Territory Variants</div>
+        <div class="step-desc">Create 7 versions of your job post — one per region (Greater LA, Inland Empire, San Diego, Orange County, Bay Area, Central Valley, Ventura/Central Coast). Swap in local city names and territory details. 100Hires lets you duplicate posts in one click. This boosts local relevance and search ranking on Indeed/ZipRecruiter.</div>
+        <div class="tool-row"><span class="tool-badge tb-green">100Hires (duplicate feature)</span><span class="tool-badge tb-blue">Claude (write regional variants)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAYER 2 -->
+<section class="sec" id="layer2">
+  <div class="sec-tag">Layer 2</div>
+  <h2>AI Screening & ATS</h2>
+  <p>Every applicant who passes the knockout filter automatically enters the AI screening pipeline. No human review until the candidate is pre-scored and has completed a video screen.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <div class="step-title">Set Up Manatal as Your ATS + AI Scorer</div>
+        <div class="step-desc">Sign up at manatal.com ($15–35/user/mo). Connect Manatal to 100Hires via webhook — every qualified applicant from 100Hires flows into Manatal automatically. Inside Manatal, set up the AI Candidate Scoring: paste your job description and the AI will score every incoming resume 0–100 based on fit. Set a minimum score threshold of 60 — anyone below is auto-rejected. Anyone above 60 gets an immediate Willo video screen link sent to them.</div>
+        <div class="tool-row"><span class="tool-badge tb-blue">Manatal (~$25/mo)</span><span class="tool-badge tb-green">Webhook integration (built-in)</span></div>
+        <div class="code-block"><span class="cm">// Manatal → 100Hires webhook flow</span>
+<span class="ck">Trigger:</span> <span class="cs">New applicant passes knockout in 100Hires</span>
+<span class="ck">Action:</span> <span class="cs">Push to Manatal via webhook POST</span>
+<span class="ck">Manatal AI:</span> <span class="cs">Score resume 0–100 vs job description</span>
+<span class="ck">If score</span> &lt; <span class="cv">60</span>: <span class="cs">Auto-reject email sent</span>
+<span class="ck">If score</span> &gt;= <span class="cv">60</span>: <span class="cs">Trigger Willo video screen link</span></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <div class="step-title">Set Up Willo — Async Video Pre-Screen</div>
+        <div class="step-desc">Sign up at willo.video. Create a 3-question video screen for your D2D role. Candidates record 60-90 second answers on their own time. Willo's AI analyzes responses and surfaces ranked candidates. Set up Willo to auto-send the video link via email the moment Manatal scores a candidate 60+. Set a 48-hour response deadline — non-responders get one reminder, then auto-archive.</div>
+        <div class="tool-row"><span class="tool-badge tb-purple">Willo (contact for pricing)</span></div>
+        <div class="prompt-box">
+          <div class="prompt-label">📹 Willo Video Screen — 3 Questions to Set Up</div>
+          <div class="prompt-text">Q1: "In 60 seconds, tell us why you want to work in field sales and what drives you to earn."
+
+Q2: "Describe a time you faced rejection or a 'no' and kept going. What happened?"
+
+Q3: "You have reliable transportation and are available Mon–Sat. 
+Confirm this and tell us which California cities you'd prefer to work in."</div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">7</div>
+      <div class="step-body">
+        <div class="step-title">Connect Everything With n8n or Zapier</div>
+        <div class="step-desc">Use n8n (self-hosted, free) or Zapier ($20–50/mo) to automate the handoffs between 100Hires → Manatal → Willo → GoHighLevel. This is the nervous system connecting every tool. You can build the entire flow in a few hours with no code using Zapier's drag-and-drop, or get more control with n8n. <em style="color:#7A95B5">(For a lighter-weight version of this same glue layer, see the Make-based lean build in Section — Two Ways to Budget This, below.)</em></div>
+        <div class="tool-row"><span class="tool-badge tb-gold">n8n (free self-hosted or $20/mo cloud)</span><span class="tool-badge tb-gold">Zapier ($20–50/mo)</span></div>
+        <div class="code-block"><span class="cm">// Full automation flow (n8n / Zapier)</span>
+
+<span class="cv">1.</span> <span class="cs">Applicant submits → 100Hires</span>
+<span class="cv">2.</span> <span class="cs">Knockout check → pass/fail auto-response</span>
+<span class="cv">3.</span> <span class="cs">Pass → POST to Manatal webhook</span>
+<span class="cv">4.</span> <span class="cs">Manatal AI score → if ≥60, POST to Willo API</span>
+<span class="cv">5.</span> <span class="cs">Willo sends video screen link via email</span>
+<span class="cv">6.</span> <span class="cs">48hr: if no response → send reminder SMS via GHL</span>
+<span class="cv">7.</span> <span class="cs">Willo complete → score → if good, POST to GHL pipeline</span>
+<span class="cv">8.</span> <span class="cs">GHL books phone screen on your Calendly/GHL calendar</span>
+<span class="cv">9.</span> <span class="cs">Phone screen booked → recruiter notified via Slack/SMS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAYER 3 -->
+<section class="sec" id="layer3">
+  <div class="sec-tag">Layer 3</div>
+  <h2>Claude as Your AI Brain</h2>
+  <p>Claude is the intelligence engine behind the entire operation — writing job ads, scoring batches of applicants, drafting outreach sequences, generating rejection messages, and producing weekly pipeline reports. Here's how to wire it in.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">8</div>
+      <div class="step-body">
+        <div class="step-title">Claude via API — Connect to Your Automation Stack</div>
+        <div class="step-desc">Get an Anthropic API key at console.anthropic.com. Use it inside n8n or Zapier with an HTTP Request node to call Claude's API. This lets you insert AI-generated text at any point in your automation — auto-personalized rejection emails, candidate summary packets, weekly rep reports, etc.</div>
+        <div class="tool-row"><span class="tool-badge tb-purple">Anthropic API (~$0.003/1K tokens)</span><span class="tool-badge tb-gold">n8n HTTP node (free)</span></div>
+        <div class="code-block"><span class="cm">// n8n HTTP Request node — Claude API call</span>
+<span class="ck">URL:</span> <span class="cs">https://api.anthropic.com/v1/messages</span>
+<span class="ck">Method:</span> <span class="cv">POST</span>
+<span class="ck">Headers:</span>
+  <span class="cs">x-api-key: YOUR_API_KEY</span>
+  <span class="cs">anthropic-version: 2023-06-01</span>
+  <span class="cs">content-type: application/json</span>
+<span class="ck">Body:</span>
+{
+  <span class="cs">"model"</span>: <span class="cv">"claude-sonnet-4-6"</span>,
+  <span class="cs">"max_tokens"</span>: <span class="cv">500</span>,
+  <span class="cs">"messages"</span>: [{
+    <span class="cs">"role"</span>: <span class="cv">"user"</span>,
+    <span class="cs">"content"</span>: <span class="cv">"{candidate_name} applied for D2D Field Sales Rep. 
+Their Willo answers: {willo_transcript}. 
+Score them 1-10 for grit, communication, and D2D fit. 
+Output JSON: {score, summary, recommended_action}"</span>
+  }]
+}</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">9</div>
+      <div class="step-body">
+        <div class="step-title">Build a Claude "Recruiter Agent" in GoHighLevel</div>
+        <div class="step-desc">Inside GoHighLevel, create a Conversation AI bot trained on your job description, IC agreement terms, pay structure, and FAQ. This bot handles all inbound DMs and texts from candidates 24/7 — answers questions about pay, schedule, territories — and books them directly on your calendar. It only escalates to a human when it can't answer or when a booking is confirmed.</div>
+        <div class="tool-row"><span class="tool-badge tb-gold">GoHighLevel Conversation AI (included in $97/mo plan)</span></div>
+        <div class="prompt-box">
+          <div class="prompt-label">🤖 GoHighLevel AI Bot — System Prompt</div>
+          <div class="prompt-text">You are the recruiting assistant for Complete Home, a California-based alarm security and fiber internet sales company. Your job is to answer candidate questions, get them excited about the opportunity, and book them for a 15-minute phone screen.
+
+Key facts:
+- Role: Independent Contractor Field Sales Rep (1099)
+- Pay: $500–700 per alarm sale, $200–500 per fiber sale
+- Average rep: $5K–8K/month. Top reps: $12K–18K+/month
+- Schedule: Self-determined, Mon–Sat recommended
+- Territories: Available across 7 California regions
+- Requirements: Reliable vehicle, smartphone, commission-only OK, 18+
+
+When someone asks to apply or wants more info: collect their name, city, and phone number, then book them on the calendar at [CALENDAR LINK].
+
+Do not discuss competitors. Do not make income guarantees. Always end with a booking CTA.</div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">10</div>
+      <div class="step-body">
+        <div class="step-title">Weekly AI Pipeline Report — Auto-Generated</div>
+        <div class="step-desc">Set up a weekly n8n workflow that pulls your Manatal pipeline data every Monday, sends it to Claude via API, and Claude outputs a formatted weekly recruiting summary — applications received, knockout pass rate, video screens completed, shadow days booked, IC agreements signed, and net active reps. Delivered to your email or Slack automatically.</div>
+        <div class="tool-row"><span class="tool-badge tb-gold">n8n (weekly cron trigger)</span><span class="tool-badge tb-purple">Claude API (report generation)</span><span class="tool-badge tb-blue">Slack or Gmail (delivery)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAYER 4 -->
+<section class="sec" id="layer4">
+  <div class="sec-tag">Layer 4</div>
+  <h2>GoHighLevel CRM & Pipeline</h2>
+  <p>GoHighLevel is the central hub that tracks every candidate from first application to signed IC agreement. It replaces spreadsheets, Calendly, email manual follow-ups, and your entire admin workflow.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">11</div>
+      <div class="step-body">
+        <div class="step-title">Set Up Your Recruiting Pipeline in GoHighLevel</div>
+        <div class="step-desc">Sign up at gohighlevel.com ($97/mo Starter). Inside GHL, create a new pipeline called "Complete Home Recruiting" with these 8 stages. Every candidate card moves through automatically based on triggers.</div>
+        <div class="code-block"><span class="cm">// GoHighLevel Pipeline Stages</span>
+<span class="cv">Stage 1:</span> <span class="cs">Applied</span>            <span class="cm">← auto-created on form submit</span>
+<span class="cv">Stage 2:</span> <span class="cs">Knockout Passed</span>    <span class="cm">← auto-moved on KO pass</span>
+<span class="cv">Stage 3:</span> <span class="cs">AI Scored (60+)</span>    <span class="cm">← auto-moved on Manatal score</span>
+<span class="cv">Stage 4:</span> <span class="cs">Video Screen Sent</span>  <span class="cm">← Willo link delivered</span>
+<span class="cv">Stage 5:</span> <span class="cs">Video Complete</span>     <span class="cm">← Willo webhook fires</span>
+<span class="cv">Stage 6:</span> <span class="cs">Phone Screen Booked</span><span class="cm">← GHL calendar booking</span>
+<span class="cv">Stage 7:</span> <span class="cs">Shadow Day Booked</span>  <span class="cm">← human confirms after call</span>
+<span class="cv">Stage 8:</span> <span class="cs">IC Agreement Signed</span><span class="cm">← DocuSign/HelloSign webhook</span></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">12</div>
+      <div class="step-body">
+        <div class="step-title">Automate the IC Agreement with DocuSign or HelloSign</div>
+        <div class="step-desc">Connect DocuSign or HelloSign to GoHighLevel via Zapier. When a candidate's card moves to Stage 7 (Shadow Day Booked), automatically send them the IC Agreement PDF for e-signature. When signed, the card auto-moves to Stage 8 and triggers the onboarding email sequence. No paper, no chasing, no printing.</div>
+        <div class="tool-row"><span class="tool-badge tb-blue">DocuSign ($15–25/mo)</span><span class="tool-badge tb-blue">HelloSign / Dropbox Sign ($15/mo)</span><span class="tool-badge tb-gold">Zapier trigger (document signed → GHL stage move)</span></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">13</div>
+      <div class="step-body">
+        <div class="step-title">Round-Robin Calendar for Shadow Days</div>
+        <div class="step-desc">Set up a round-robin calendar in GoHighLevel that distributes shadow day bookings across your available team leaders / experienced reps by territory. When a candidate books a shadow day, GHL auto-assigns them to the right rep in their city and sends both parties a confirmation SMS with the meeting location.</div>
+        <div class="tool-row"><span class="tool-badge tb-gold">GoHighLevel Calendar (included)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAYER 5 -->
+<section class="sec" id="layer5">
+  <div class="sec-tag">Layer 5</div>
+  <h2>SMS & Email Automation Sequences</h2>
+  <p>Every candidate gets the right message at the right time — automatically. These are the exact sequences to build inside GoHighLevel Workflows.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">14</div>
+      <div class="step-body">
+        <div class="step-title">Instant Apply Confirmation (Fires in &lt;60 Seconds)</div>
+        <div class="step-desc">The moment someone applies and passes knockout, they get this SMS and email. Speed matters — candidates who hear back within 5 minutes are far more likely to complete the next step.</div>
+        <div class="prompt-box">
+          <div class="prompt-label">📱 SMS — Instant Confirmation</div>
+          <div class="prompt-text">Hey [First Name]! Complete Home here 🏠 
+
+We got your app for Field Sales Rep in [City]. 
+You're already ahead — most people don't make it past the first filter.
+
+Next step: 60-sec video screen (takes 5 min, do it from your phone).
+Link: [WILLO LINK]
+
+Complete it today and we'll reach out to schedule a call. 💪</div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">15</div>
+      <div class="step-body">
+        <div class="step-title">Ghost Recovery Sequence (48hr & 72hr)</div>
+        <div class="step-desc">If a candidate receives the Willo link but doesn't complete it within 48 hours, GoHighLevel automatically sends a follow-up. If still no response at 72 hours, one final message goes out. After that they're archived.</div>
+        <div class="prompt-box">
+          <div class="prompt-label">📱 SMS — 48hr Ghost Recovery</div>
+          <div class="prompt-text">Hey [First Name] — still interested in the Complete Home Field Rep role in [City]?
+
+Your video screen link is still active: [WILLO LINK]
+Takes 5 minutes. Slots are filling fast in your area. 🎯</div>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-label">📱 SMS — 72hr Final Attempt</div>
+          <div class="prompt-text">Last chance [First Name] — we're closing this territory slot in [City] today.
+
+If you're still interested: [WILLO LINK]
+
+If not, no worries. We'll reach out if something opens up again. 🙌</div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">16</div>
+      <div class="step-body">
+        <div class="step-title">Shadow Day Prep Sequence (3 Messages)</div>
+        <div class="step-desc">Once a shadow day is booked, GoHighLevel sends 3 automated messages to lock in attendance and prep the candidate. No-show rate drops meaningfully with this sequence.</div>
+        <div class="prompt-box">
+          <div class="prompt-label">📱 Sequence — Shadow Day Prep</div>
+          <div class="prompt-text">MSG 1 (Booking confirmed — immediately):
+"[First Name], you're booked! 🎉 Shadow day is [Date] at [Time].
+Meet [Rep Name] at [Location]. Dress comfortably, wear closed-toe shoes.
+You'll be in the field 3–4 hours. Any questions? Reply here."
+
+MSG 2 (24 hours before):
+"Reminder: Tomorrow is your Complete Home ride-along! [Date] @ [Time].
+Meet: [Location]. Reply YES to confirm you're still coming. 👊"
+
+MSG 3 (Morning of, 2 hours before):
+"Today's the day [First Name]! See you at [Location] in 2 hours.
+Text [Rep Name] directly at [Phone] if you're running late. Let's go! 🚀"</div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">17</div>
+      <div class="step-body">
+        <div class="step-title">IC Agreement & Onboarding Sequence</div>
+        <div class="step-desc">After the shadow day, candidates who want to proceed get the IC Agreement via DocuSign and a product training link. Once the agreement is signed, the onboarding sequence fires automatically.</div>
+        <div class="prompt-box">
+          <div class="prompt-label">📧 Email — IC Agreement Delivery</div>
+          <div class="prompt-text">Subject: Welcome to Complete Home — Next Steps Inside
+
+Hey [First Name],
+
+Great meeting you today! Here's everything you need to get started:
+
+1. SIGN YOUR IC AGREEMENT → [DocuSign Link]
+   (Takes 5 minutes. Required before you can start in the field.)
+
+2. COMPLETE PRODUCT TRAINING → [Training Portal Link]
+   (Alarm + Fiber modules. ~2 hours total. Do this before your first day.)
+
+3. DOWNLOAD THE CRM APP → [App Link]
+   (You'll use this to log every door and submit sales.)
+
+Questions? Reply to this email or text your team leader [Name] at [Phone].
+
+Let's build something — welcome to the team.
+— Complete Home</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAYER 6 -->
+<section class="sec" id="layer6">
+  <div class="sec-tag">Layer 6</div>
+  <h2>AI-Powered Social Hiring Content</h2>
+  <p>TikTok and Instagram are your lowest-cost, highest-reach recruiting channels. Use Claude to produce all the caption copy, hooks, and ad scripts so your Content Reps only have to film.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">18</div>
+      <div class="step-body">
+        <div class="step-title">Set Up a Content Production System with Claude</div>
+        <div class="step-desc">Every Sunday, use Claude to batch-write 5 TikTok/Reel captions for the week. Give Claude a simple brief and it outputs ready-to-post copy for each video type. Your Content Rep films, you paste the caption, post is live.</div>
+        <div class="prompt-box">
+          <div class="prompt-label">🤖 Weekly Content Batch Prompt — Copy and Use</div>
+          <div class="prompt-text">You are a social media copywriter for Complete Home, a D2D alarm and fiber internet sales company hiring independent contractors in California. Write 5 TikTok/Instagram Reel captions for this week's hiring content. Each caption should:
+- Start with a strong hook (first line stops the scroll)
+- Be 3–5 sentences max
+- End with a CTA: "DM me 'FIELD' to apply" or "Link in bio to apply"
+- Feel authentic, not corporate
+- Target people aged 18–35 who want to earn more
+
+Videos this week:
+1. A rep showing their first commission check ($1,200)
+2. Morning team meeting energy — 8am, everyone hyped
+3. "Why I quit my warehouse job to do this" — rep story
+4. A door close caught on camera (customer says yes)
+5. "What $8,000/month looks like in a month" — lifestyle
+
+Write all 5 captions now.</div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">19</div>
+      <div class="step-body">
+        <div class="step-title">Set Up Paid Facebook/Instagram Job Ads</div>
+        <div class="step-desc">Go to Meta Ads Manager. Create a campaign with objective "Leads." Target: Age 18–38, within 25 miles of your territory cities, interests: commission sales, entrepreneurship, side hustle, door-to-door, gig work. Use Claude to write the ad copy. Run 2 ad sets — one static image, one video testimonial. Link directly to your job posting page.</div>
+        <div class="tool-row"><span class="tool-badge tb-orange">Meta Ads Manager (free platform, ~$50–100/day budget)</span><span class="tool-badge tb-purple">Claude (ad copy writing)</span></div>
+        <div class="prompt-box">
+          <div class="prompt-label">🤖 Meta Ad Copy Prompt</div>
+          <div class="prompt-text">Write a Facebook/Instagram job ad for Complete Home. We are hiring door-to-door Field Sales Reps in [CITY], California. 
+
+Pay: $500–700 per alarm sale, $200–500 per fiber sale. 
+Average rep earns $5K–8K/month. Top reps earn $12K–18K+.
+This is a 1099 independent contractor role — flexible schedule, uncapped commission.
+
+Write 3 versions of ad copy:
+Version A: 2 sentences, punchy — for a static image ad
+Version B: 3–4 sentences with a story hook — for a video ad  
+Version C: Question hook that creates curiosity — for Stories
+
+All versions end with: "Tap the link to apply in 2 minutes."</div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">20</div>
+      <div class="step-body">
+        <div class="step-title">DM Automation — Auto-Respond to "FIELD" on Instagram/TikTok</div>
+        <div class="step-desc">Use ManyChat ($15/mo) to set up a DM automation on Instagram. When someone DMs the word "FIELD," ManyChat instantly replies with your job posting link and asks for their name and city. This data flows into GoHighLevel as a new lead, triggering the application sequence.</div>
+        <div class="tool-row"><span class="tool-badge tb-green">ManyChat ($15/mo)</span><span class="tool-badge tb-gold">GoHighLevel (lead intake)</span></div>
+        <div class="code-block"><span class="cm">// ManyChat DM Flow</span>
+<span class="ck">Trigger:</span> <span class="cs">DM contains "FIELD"</span>
+<span class="ck">Reply:</span>  <span class="cs">"Hey! 👋 Thanks for reaching out about Complete Home. 
+           Apply here → [JOB POST LINK]
+           What city are you in?"</span>
+<span class="ck">On reply:</span> <span class="cs">Capture city → POST to GHL webhook → 
+           Create contact → Start GHL nurture sequence</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPECTED RESULTS -->
+<section class="sec" id="results">
+  <div class="sec-tag">The Return</div>
+  <h2>Estimated Applicants, Interviews & Hires</h2>
+  <p>Projected from a documented baseline — about 140 applicants a month at a 68% screen-pass rate — with this system's AI lifts layered in. These are estimates from stated assumptions, not guarantees; drop your real numbers in monthly and refine them.</p>
+
+  <div class="stat3">
+    <div class="stat3-card s-app"><div class="stat3-num">~150</div><div class="stat3-lbl">Applicants / mo</div><div class="stat3-yr">~1,800 / year</div></div>
+    <div class="stat3-card s-int"><div class="stat3-num">~60</div><div class="stat3-lbl">Interviews / mo</div><div class="stat3-yr">~720 / year</div></div>
+    <div class="stat3-card s-hire"><div class="stat3-num">~37</div><div class="stat3-lbl">Hires / mo</div><div class="stat3-yr">~440 / year</div></div>
+  </div>
+
+  <h3>Expected Monthly Funnel</h3>
+  <div class="fbar-row"><div class="fbar-label">Applicants</div><div class="fbar-track"><div class="fbar-fill" style="width:100%;background:#0055FF">150</div></div></div>
+  <div class="fbar-row"><div class="fbar-label">Qualified</div><div class="fbar-track"><div class="fbar-fill" style="width:70%;background:#00A8E8">105</div></div></div>
+  <div class="fbar-row"><div class="fbar-label">Interviews</div><div class="fbar-track"><div class="fbar-fill" style="width:40%;background:#0D9488">60</div></div></div>
+  <div class="fbar-row"><div class="fbar-label">Hires</div><div class="fbar-track"><div class="fbar-fill" style="width:25%;background:#10B981">37</div></div></div>
+  <div class="fbar-row"><div class="fbar-label">Retained 30d</div><div class="fbar-track"><div class="fbar-fill" style="width:17%;background:#F59E0B">25</div></div></div>
+
+  <h3>Scenario Range (per month)</h3>
+  <table class="cost-table">
+    <thead><tr><th>Stage</th><th>Conservative</th><th>Expected</th><th>Optimistic</th></tr></thead>
+    <tbody>
+      <tr><td class="td-name">Applicants</td><td>120</td><td>150</td><td>190</td></tr>
+      <tr><td class="td-name">Qualified (AI screen)</td><td>78</td><td>105</td><td>140</td></tr>
+      <tr><td class="td-name">Interviews (ride-alongs)</td><td>45</td><td>60</td><td>90</td></tr>
+      <tr class="hirerow"><td class="td-name">Hires (signed 1099)</td><td class="td-cost">25</td><td class="td-cost">37</td><td class="td-cost">55</td></tr>
+      <tr><td class="td-name">Retained at 30 days</td><td>15</td><td>25</td><td>38</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12px;color:var(--muted);margin-top:8px">Assumed conversion: applicant → qualified ~70% · qualified → interview ~70% · interview → hire ~60% (about 25% applicant-to-hire overall).</p>
+
+  <div class="callout" style="margin-top:20px">
+    <p style="margin-bottom:8px"><strong>What moves these numbers:</strong></p>
+    <ul>
+      <li><strong>Applicant volume is your input lever, not an AI output.</strong> AI doesn't create applicants — ad spend and channels do. It lifts conversion: instant 24/7 response recovers otherwise-cold leads, auto-booking stops drop-off between screening and the ride-along, and reactivation adds effective applicants at near-$0. To scale hires, scale applicant inflow; the percentages hold.</li>
+      <li><strong>The ride-along filter trades raw hires for retention.</strong> Signing fewer, better-fit reps is why hires-per-applicant looks lower than contracting everyone — but it can roughly take 30-day retention from ~43% to ~68%.</li>
+      <li><strong>The bottleneck stays human.</strong> AI fills the top and middle of the funnel; interview → hire → retention still rides on managers running good ride-alongs and check-ins. Push applicants to 190/mo without staffing the ride-alongs and hires cap out anyway.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- REP PERFORMANCE -->
+<section class="sec" id="performance">
+  <div class="sec-tag">On the Doors</div>
+  <h2>Rep Performance Benchmarks</h2>
+  <p>The recruiting machine's job is to keep the funnel above full. What a rep actually does once they're signed is a separate set of numbers — doors, conversations, and closes — that determines whether the pipeline above is even worth running. These benchmarks are anchored on <strong style="color:#fff">100 doors knocked per day</strong> — the full, disciplined standard for a 6-day (Mon–Sat) schedule — with a note below on what falling short of it does to the numbers. Use these to coach, not to threaten.</p>
+
+  <div class="stat3">
+    <div class="stat3-card s-app"><div class="stat3-num">100</div><div class="stat3-lbl">Doors / day</div><div class="stat3-yr">600 / week</div></div>
+    <div class="stat3-card s-int"><div class="stat3-num">25–28</div><div class="stat3-lbl">Conversations / day</div><div class="stat3-yr">~150–168 / week</div></div>
+    <div class="stat3-card s-hire"><div class="stat3-num">1.1–1.5</div><div class="stat3-lbl">Sales / day</div><div class="stat3-yr">~6.5–9 / week</div></div>
+  </div>
+
+  <h3>Daily / Weekly / Monthly Activity Targets — 100 Doors/Day Standard</h3>
+  <table class="cost-table">
+    <thead><tr><th>Activity</th><th>Per Day</th><th>Per Week (6-day)</th><th>Per Month (~24 days)</th></tr></thead>
+    <tbody>
+      <tr><td class="td-name">Doors knocked</td><td>100</td><td>600</td><td>2,400</td></tr>
+      <tr><td class="td-name">Conversations (contact made)</td><td>25–28</td><td>150–168</td><td>600–670</td></tr>
+      <tr><td class="td-name">Full presentations / pitches</td><td>9–10</td><td>54–60</td><td>216–240</td></tr>
+      <tr class="hirerow"><td class="td-name">Sales closed (alarm + fiber)</td><td class="td-cost">1.1–1.5</td><td class="td-cost">6.5–9</td><td class="td-cost">26–36</td></tr>
+      <tr><td class="td-name">Ramping rep (50–70 doors/day)</td><td>0.6–0.9</td><td>3.5–5</td><td>14–20</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12px;color:var(--muted);margin-top:8px">Assumed conversion: doors → conversation ~25–28% · conversation → full presentation ~35% · presentation → close ~12–15%. A conversation is any doorstep contact with a decision-maker; a presentation is a full product walkthrough. At $500–700/alarm and $200–500/fiber blended (~$490 avg/sale), 26–36 closes/month at the full 100-door pace lands a rep at $12,800–$17,600/month — matching the documented $12K–18K+ top-rep range. Reps who consistently fall short and log 50–70 doors/day instead land closer to the documented $5K–8K/month average bracket. Door discipline, not extra skill, is the biggest single swing factor between the two.</p>
+
+  <div class="callout" style="margin-top:20px">
+    <p><strong>POS ID & credit failures — build this into the forecast, not the rep's ego.</strong> Not every doorstep "yes" survives point-of-sale identity verification and the ADT/Frontier/EarthLink credit check. Expect roughly <strong style="color:#fff">15–20% fallout</strong> between a verbal close and a funded, installed account — mostly failed ID match, thin/no credit file, or a declined hard pull. For a rep working the full 100-door pace and closing 26–36 verbal deals a month, that's typically <strong style="color:#fff">4–7 POS or credit failures per month</strong> that never fund; a ramping rep at 14–20 closes/month should expect roughly <strong style="color:#fff">2–4</strong>. This is why the activity targets above are stated in <em>doors and conversations</em>, not promised income — volume is what protects a rep's paycheck from a bad credit-pull month.</p>
+  </div>
+
+  <h3>90-Day Retention</h3>
+  <p>D2D commission sales is a high-churn industry by default — most dealers see the majority of reps quit before day 90, usually in the first two weeks once the "no's" start piling up. The ride-along filter and the automated shadow-day/onboarding sequence in Layers 4–5 are built specifically to move this number.</p>
+
+  <div class="fbar-row"><div class="fbar-label">30-day, unfiltered</div><div class="fbar-track"><div class="fbar-fill" style="width:43%;background:#5B7294">43%</div></div></div>
+  <div class="fbar-row"><div class="fbar-label">30-day, w/ system</div><div class="fbar-track"><div class="fbar-fill" style="width:68%;background:#10B981">68%</div></div></div>
+  <div class="fbar-row"><div class="fbar-label">90-day, industry baseline</div><div class="fbar-track"><div class="fbar-fill" style="width:28%;background:#5B7294">~25–30%</div></div></div>
+  <div class="fbar-row"><div class="fbar-label">90-day, w/ system target</div><div class="fbar-track"><div class="fbar-fill" style="width:47%;background:#00D4FF">~45–50%</div></div></div>
+
+  <div class="callout" style="margin-top:20px">
+    <p><strong>Read this as a target, not a guarantee.</strong> Industry-wide 90-day retention for straight-commission D2D reps commonly sits in the 25–30% range; ride-along-qualified, AI-onboarded cohorts with active manager check-ins in the first two weeks can reasonably target 45–50%. The single biggest lever between those two numbers isn't the AI stack — it's whether a manager is actively coaching a rep's first 10 doors, not just booking them.</p>
+  </div>
+</section>
+
+<!-- TERRITORIES -->
+<section class="sec" id="territories">
+  <div class="sec-tag">Field Targeting</div>
+  <h2>Inland Empire Fiber-Priority Territories</h2>
+  <p>Frontier Fiber is confirmed available across most of the core Inland Empire — Rancho Cucamonga, Ontario, Corona, Chino Hills, Eastvale, Chino, Fontana, Redlands, Yucaipa, Moreno Valley, and Perris all have live fiber. With coverage that broad, the question isn't <em>which cities have fiber</em> — it's which order to work them in, since income and homeownership drive conversion and credit-check pass rate, not fiber access.</p>
+
+  <table class="cost-table">
+    <thead><tr><th>City</th><th>Fiber</th><th>Priority Tier</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr class="hirerow"><td class="td-name">Chino Hills</td><td class="td-cost">✓ Live</td><td class="td-cost">1 — Priority</td><td>Highest income tier in the region; best credit-check pass rate, lowest POS fallout</td></tr>
+      <tr class="hirerow"><td class="td-name">Rancho Cucamonga</td><td class="td-cost">✓ Live</td><td class="td-cost">1 — Priority</td><td>Legacy FiOS backbone, strong income, dense walkable tracts — best doors-per-hour</td></tr>
+      <tr class="hirerow"><td class="td-name">Corona</td><td class="td-cost">✓ Live</td><td class="td-cost">1 — Priority</td><td>Newer subdivisions, solid income, strong fiber build-out</td></tr>
+      <tr class="hirerow"><td class="td-name">Eastvale</td><td class="td-cost">✓ Live</td><td class="td-cost">1 — Priority</td><td>Newest housing stock in the IE — highest untapped alarm/fiber penetration</td></tr>
+      <tr><td class="td-name">Redlands</td><td>✓ Live</td><td>2 — Balanced</td><td>Established, higher-income legacy city; steady replacement/upgrade opportunity</td></tr>
+      <tr><td class="td-name">Ontario</td><td>✓ Live</td><td>2 — Balanced</td><td>Good freeway/Metrolink access, mixed income, high volume</td></tr>
+      <tr><td class="td-name">Chino</td><td>✓ Live</td><td>2 — Balanced</td><td>Adjacent to Chino Hills/Eastvale growth corridor, decent income mix</td></tr>
+      <tr><td class="td-name">Fontana</td><td>✓ Live</td><td>2 — Balanced</td><td>West side mirrors Rancho Cucamonga; east side skews lower-income — split the route</td></tr>
+      <tr><td class="td-name">Moreno Valley</td><td>✓ Live</td><td>3 — High volume</td><td>High door density and cheap drive time; budget for higher POS/credit fallout</td></tr>
+      <tr><td class="td-name">Perris</td><td>✓ Live</td><td>3 — High volume</td><td>Same as above — good raw volume, plan for a higher fallout rate</td></tr>
+      <tr><td class="td-name">Yucaipa</td><td>✓ Live</td><td>3 — High volume</td><td>Smaller town, decent density; treat like Moreno Valley/Perris for forecasting</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout" style="margin-top:20px">
+    <p><strong>How to use the tiers:</strong> Route your strongest closers into Tier 1 first — highest income and homeownership means the best commission-per-door and the fewest wasted closes to a failed credit pull. Tier 3 is still good territory for volume and for ramping reps building door reps, just forecast POS/credit failures toward the higher end of the 15–20% range there rather than the lower end.</p>
+  </div>
+
+  <div class="callout warn" style="margin-top:16px">
+    <p><strong>Fiber is confirmed city-wide — but still verify block by block.</strong> <cite index="3-1">Frontier builds out its fiber network in phases, often starting with one side of a street or section of a neighborhood before expanding to adjacent areas</cite>, so a city being "live" doesn't guarantee every address is lit. Build an address-level Frontier availability check into the route-planning step in GHL/Manatal before a rep works a block, so they're never promising a fiber install on an address that isn't actually serviceable yet.</p>
+  </div>
+</section>
+
+<!-- PROMPT LIBRARY -->
+<section class="sec" id="prompts">
+  <div class="sec-tag">Prompt Library</div>
+  <h2>Claude Prompts — Copy & Use</h2>
+  <p>These are the core prompts to save in Claude as Skills or in your team's shared doc. Run them whenever you need to generate assets.</p>
+
+  <div class="prompt-box">
+    <div class="prompt-label">📋 1 — Write a Regional Job Posting</div>
+    <div class="prompt-text">Write a job posting for Complete Home Field Sales Representative targeting the [REGION] area in California. Territories include: [CITY LIST]. Pay is $500–700 per alarm sale and $200–500 per fiber sale. This is a 1099 independent contractor role. Include California AB5 / UIC §650 direct salesperson disclosure language. Include 7 knockout questions. Tone: direct, honest, aspirational. Format as clean HTML sections.</div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="prompt-label">📋 2 — Design the Screening Questions + Rubric</div>
+    <div class="prompt-text">Create a 4-question SMS screening sequence for door-to-door sales applicants, plus a scoring rubric. The non-negotiables are: reliable vehicle, Mon-Sat daytime availability, comfort with commission-only 1099 work, and willingness to knock doors. For each question give the exact text to send and the answer that disqualifies. Output a simple PASS / NEEDS-INFO / DECLINE decision rule I can hand to an automation.</div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="prompt-label">📋 3 — The SMS Screener's Operating Prompt (the Bot's Brain)</div>
+    <div class="prompt-text">You are Complete Home's automated recruiting assistant texting a job applicant. Rules: identify yourself as an automated assistant in the first message and offer a human anytime; include "Reply STOP to opt out." Ask these gating questions one at a time: [paste from Prompt 2]. Stay friendly and brief. After the answers, output JSON:
+{"decision":"PASS|NEEDS_INFO|DECLINE","reason":"...","next_message":"..."}.
+On PASS, the next message shares the booking link. On DECLINE, be polite and kind.</div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="prompt-label">📋 4 — Score a Candidate</div>
+    <div class="prompt-text">You are a recruiting manager for a door-to-door sales company. Score this candidate for a Field Sales Rep role on a scale of 1–10 across three dimensions: (1) Grit/resilience, (2) Communication confidence, (3) D2D sales fit.
+
+Candidate name: [NAME]
+Their Willo video answers: [TRANSCRIPT]
+Their resume summary: [RESUME TEXT]
+
+Output a JSON object with: overall_score (1–10), grit_score, communication_score, d2d_fit_score, one_line_summary, recommended_action (advance/reject/maybe).</div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="prompt-label">📋 5 — Write Weekly Pipeline Report</div>
+    <div class="prompt-text">Here is this week's recruiting data for Complete Home:
+Applications received: [N]
+Knockout pass rate: [%]
+Video screens completed: [N]
+Phone screens booked: [N]
+Shadow days attended: [N]
+IC agreements signed: [N]
+Active reps (30-day): [N]
+
+Write a concise weekly recruiting report (bullet points, no fluff). Flag any funnel stages where drop-off is unusually high. Recommend one action to improve the weakest stage. Addressed to the Complete Home operations team.</div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="prompt-label">📋 6 — Reactivation Text Series</div>
+    <div class="prompt-text">Write a 3-message re-engagement SMS series for applicants who went quiet 30-90 days ago. Friendly, low-pressure, one clear ask per message (reply to restart). Mention it is still 1099 commission, door-to-door, in [city]. Each message under 320 characters. Include "Reply STOP to opt out" in the first.</div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="prompt-label">📋 7 — Write a Referral SMS for Reps to Send Friends</div>
+    <div class="prompt-text">Write a casual, authentic 3-sentence SMS that a Complete Home sales rep would send to a friend after receiving their first commission check. The message should mention what they earned (around $[AMOUNT]), mention it's door-to-door alarm and fiber sales, say it's commission-only 1099, and end with an invitation to try a free ride-along. Keep it conversational — like texting a friend, not a job ad.</div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="prompt-label">📋 8 — Generate Rejection Email</div>
+    <div class="prompt-text">Write a respectful, brief rejection email for a candidate who did not pass the screening for a door-to-door sales role at Complete Home. Be honest that this is a commission-only field role requiring daily outdoor work and reliable transportation. Wish them well. Leave the door open for re-applying if their situation changes. Keep it under 5 sentences. Do not apologize excessively.</div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="prompt-label">📋 9 — Facebook Recruiting Ad Copy</div>
+    <div class="prompt-text">Write 3 Facebook recruiting ad variations for a 1099 commission-only, door-to-door sales rep role in [city]. Each: a scroll-stopping first line, 2-3 sentences, and a clear call to apply. Honest about the work (knocking doors, rejection, uncapped pay). No income guarantees. Give one headline and one short primary-text version each.</div>
+  </div>
+</section>
+
+<!-- BUILD ORDER -->
+<section class="sec" id="build">
+  <div class="sec-tag">Implementation</div>
+  <h2>Build Order — Week by Week</h2>
+  <p>Don't try to build all 6 layers at once. Follow this sequence — each week adds one layer that depends on the last. Steps 1–4 across the four weeks are the core; social/AI content is the finishing layer.</p>
+
+  <div class="phase-row">
+    <div class="ph-card"><div class="ph-week">Week 1</div><div class="ph-action">Foundation</div><div class="ph-cost">Layer 1 + 2</div><p style="font-size:12px;color:var(--muted);margin-top:8px">Set up 100Hires, write JDs with Claude, post to all boards, configure knockout questions, connect Manatal</p></div>
+    <div class="ph-card"><div class="ph-week">Week 2</div><div class="ph-action">Screening</div><div class="ph-cost">Layer 3 + 4</div><p style="font-size:12px;color:var(--muted);margin-top:8px">Set up Willo video screens, configure n8n/Zapier flows, launch GoHighLevel pipeline and calendar</p></div>
+    <div class="ph-card"><div class="ph-week">Week 3</div><div class="ph-action">Messaging</div><div class="ph-cost">Layer 5</div><p style="font-size:12px;color:var(--muted);margin-top:8px">Build all GHL SMS/email sequences — apply confirm, ghost recovery, shadow day prep, IC onboarding</p></div>
+    <div class="ph-card"><div class="ph-week">Week 4</div><div class="ph-action">Social + AI</div><div class="ph-cost">Layer 6 + Claude API</div><p style="font-size:12px;color:var(--muted);margin-top:8px">Launch TikTok/IG content, set up ManyChat DM automation, connect Claude API for scoring + reports</p></div>
+  </div>
+
+  <div class="callout" style="margin-top:24px">
+    <p><strong>By end of Week 4:</strong> The full machine is live. Applications come in, get knocked out, scored, video-screened, phone-booked, shadow-day confirmed, IC-agreement-signed, and onboarded — with your team only touching the phone screen and shadow day confirmation. Everything else is automated.</p>
+  </div>
+
+  <div class="callout" style="margin-top:16px;border-color:rgba(16,185,129,.3);border-left-color:var(--green);background:rgba(16,185,129,.05)">
+    <p style="color:#6EE7B7"><strong>Prefer a weekend build first?</strong> The four-week plan above is the full 100Hires + Manatal + GHL machine sized for 600-rep scale. If you'd rather prove the concept before subscribing to the full stack, Section "Two Ways to Budget This" below has a Make + Twilio + Calendly version of the same core loop (capture → instant text screen → book → track) that a single person can stand up in a focused weekend for under $70/mo.</p>
+  </div>
+</section>
+
+<!-- DAY TO DAY -->
+<section class="sec" id="routine">
+  <div class="sec-tag">The Routine</div>
+  <h2>How to Use It, Day to Day</h2>
+  <p>The system runs itself on the inbound side. Once it's live, your job shrinks to the high-value human work plus a short weekly tune-up.</p>
+
+  <div class="split">
+    <div class="split-card do routine-card">
+      <div class="split-hdr">Every day</div>
+      <ul>
+        <li>AI screens inbound applicants and books slots 24/7 — no action needed</li>
+        <li>Manager checks the day's booked ride-alongs and runs them</li>
+        <li>Manager clears any "needs a human" flags the bot escalated</li>
+      </ul>
+    </div>
+    <div class="split-card keep routine-card">
+      <div class="split-hdr">Every week</div>
+      <ul>
+        <li>Run the funnel-review prompt; act on the flagged leak</li>
+        <li>Refresh listing and ad copy with the LLM</li>
+        <li>Launch the reactivation sweep over aging applicants</li>
+        <li>Check Twilio/GHL messaging usage so costs hold steady</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:20px">
+    <p><strong>The one rule that keeps this working:</strong> AI moves people <em>to</em> the ride-along; it never replaces it, and it never makes the final hire. Keep a human reachable at every step, review any rejection the AI drafts before it sends, and keep all AI-written copy honest — no inflated or guaranteed income claims. The whole edge of this system is speed plus honesty; automation that oversells just produces faster quitting.</p>
+  </div>
+</section>
+
+<!-- COST SUMMARY -->
+<section class="sec" id="costs">
+  <div class="sec-tag">Budget</div>
+  <h2>Two Ways to Budget This</h2>
+  <p>There are two honest paths to the same outcome. Start lean with a scrappy DIY stack to prove the loop works, or go straight to the full-scale machine built for 600-rep, 7-region volume. Both automate the same core loop — instant response, AI screening, auto-booking, tracking — they just differ in tooling and headroom.</p>
+
+  <div class="tier-row">
+    <div class="tier-card lean">
+      <div class="tier-cap">Lean start — DIY core loop</div>
+      <div class="tier-big">$50–70<span>/mo</span></div>
+      <p>Claude Pro/ChatGPT ($20) + Make ($12) + Twilio (~$22) + Calendly Free + a tracking sheet. The full core funnel — instant screening, booking, and tracking — for one region or a proof of concept, standing up in a focused weekend.</p>
+    </div>
+    <div class="tier-card grow">
+      <div class="tier-cap">Growth — DIY + voice + ads polish</div>
+      <div class="tier-big">$170–250<span>/mo</span></div>
+      <p>Adds an AI voice screener (~$99 plan or usage-based) that calls applicants who never reply to text, plus Calendly Standard ($10) and Canva Pro ($13) for higher applicant flow. Bridges into the full-scale stack below.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:32px">Full-scale machine — 600-rep, 7-region stack</h3>
+  <table class="cost-table">
+    <thead><tr><th>Tool</th><th>Layer</th><th>What It Does</th><th>Monthly Cost</th></tr></thead>
+    <tbody>
+      <tr><td class="td-name">100Hires</td><td>1</td><td>Multi-board posting + knockout auto-filter</td><td class="td-cost">$99</td></tr>
+      <tr><td class="td-name">ZipRecruiter Standard</td><td>1</td><td>AI Smart Outreach to passive candidates</td><td class="td-cost">~$400</td></tr>
+      <tr><td class="td-name">Indeed Sponsored</td><td>1</td><td>Boosted inbound volume</td><td class="td-cost">$200–400</td></tr>
+      <tr><td class="td-name">Manatal</td><td>2</td><td>ATS + AI resume scoring 24/7</td><td class="td-cost">~$50</td></tr>
+      <tr><td class="td-name">Willo</td><td>2</td><td>Async video screening + AI ranking</td><td class="td-cost">Contact</td></tr>
+      <tr><td class="td-name">n8n Cloud</td><td>2–5</td><td>Automation backbone connecting all tools</td><td class="td-cost">$20</td></tr>
+      <tr><td class="td-name">GoHighLevel Starter</td><td>4–5</td><td>CRM pipeline + SMS + email + calendar + AI bot</td><td class="td-cost">$97</td></tr>
+      <tr><td class="td-name">DocuSign / HelloSign</td><td>4</td><td>IC Agreement e-signature automation</td><td class="td-cost">$20</td></tr>
+      <tr><td class="td-name">Anthropic API (Claude)</td><td>3</td><td>AI scoring, report generation, content writing</td><td class="td-cost">~$30–80</td></tr>
+      <tr><td class="td-name">ManyChat</td><td>6</td><td>Instagram/TikTok DM automation</td><td class="td-cost">$15</td></tr>
+      <tr><td class="td-name">Meta Ads (Facebook/IG)</td><td>6</td><td>Paid job ads targeting by city + interest</td><td class="td-cost">$1,500–3,000</td></tr>
+      <tr><td class="td-name">Claude Pro</td><td>3</td><td>Manual content, JDs, prompts, strategy</td><td class="td-cost">$20</td></tr>
+    </tbody>
+  </table>
+
+  <div style="background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:20px 24px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <div><div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px">Total Monthly Stack (AI + Ads)</div><div style="font-family:var(--H);font-size:36px;font-weight:900;color:var(--green)">$2,500–4,200</div></div>
+    <div><div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px">vs. 2 FTE Recruiters</div><div style="font-family:var(--H);font-size:36px;font-weight:900;color:var(--muted)">$9,000–12,000</div></div>
+    <div><div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px">Monthly Savings</div><div style="font-family:var(--H);font-size:36px;font-weight:900;color:var(--accent)">$6,500–8,000</div></div>
+  </div>
+
+  <div class="callout" style="margin-top:20px">
+    <p><strong>Bottom line:</strong> The full-scale AI machine costs $2,500–4,200/month and runs 24/7 across all 7 California regions simultaneously — it would take 3–4 full-time recruiters to match this output manually, at 3–4x the cost. The lean $50–70/mo version proves the same loop on a shoestring first. Either way, every dollar saved on admin goes back into paid ads that bring in more candidates.</p>
+  </div>
+  <p style="font-size:11.5px;color:var(--muted);margin-top:14px;font-style:italic">Representative pricing as of mid-2026 — subscription prices and usage rates change often. Confirm each on the vendor's site before you sign up.</p>
+</section>
+
+<!-- COMPLIANCE -->
+<section class="sec" id="compliance">
+  <div class="sec-tag">Stay Defensible</div>
+  <h2>Compliance & Guardrails</h2>
+  <p>Automated texting, AI calling, and 1099 hiring each carry rules. None are hard to follow — build them in from day one, in either the lean or full-scale version of this system.</p>
+
+  <div class="callout warn">
+    <p style="margin-bottom:8px"><strong>Texting & AI-calling rules (TCPA + disclosure)</strong></p>
+    <ul>
+      <li><strong>Consent & opt-out:</strong> only text people who applied and gave their number; put a clear "Reply STOP to opt out" in the first message and honor it immediately. Mind quiet hours.</li>
+      <li><strong>Carrier registration:</strong> US carriers require A2P 10DLC business registration for application-to-person texting — complete it before you send at volume.</li>
+      <li><strong>Disclose the AI:</strong> tell people they're talking to an automated assistant and offer a human; some states require bot disclosure.</li>
+    </ul>
+  </div>
+
+  <div class="callout" style="margin-top:16px">
+    <p style="margin-bottom:8px"><strong>Hiring & advertising</strong></p>
+    <ul>
+      <li><strong>1099 / AB5:</strong> keep AI-generated listings and screening free of employee language ("wages," "shift," "your manager assigns"); frame schedules as benchmarks, not mandates.</li>
+      <li><strong>Honest advertising:</strong> no guaranteed or inflated earnings claims in any AI-written listing, ad, or text; be able to substantiate any figure you show.</li>
+      <li><strong>Human in the loop:</strong> AI screens and books; a person makes the hire and runs the ride-along. Review any AI-drafted rejection before it sends.</li>
+    </ul>
+  </div>
+
+  <p style="font-size:11.5px;color:var(--muted);margin-top:16px;font-style:italic">This is operational guidance, not legal advice. Texting, AI-disclosure, and worker-classification rules vary by state and change frequently — and AI subscription prices change just as fast. Confirm your messaging consent practices and contractor structure with a qualified California employment attorney, and verify all pricing on each vendor's site before subscribing.</p>
+</section>
+
+</div>
+</body>
+</html>
